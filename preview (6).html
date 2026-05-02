@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ShopKart Dev Store</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f172a;color:#fff}
+header{background:#111827;padding:18px;text-align:center;font-size:28px;font-weight:bold}
+nav{background:#1e293b;padding:12px;text-align:center}
+nav a{color:#38bdf8;text-decoration:none;margin:0 15px}
+.container{max-width:1200px;margin:auto;padding:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:#1e293b;padding:20px;border-radius:14px;box-shadow:0 0 12px rgba(0,0,0,.3)}
+.card img{width:100%;border-radius:10px;height:180px;object-fit:cover}
+.card h3{margin:12px 0}
+.price{color:#22c55e;font-size:20px;font-weight:bold}
+button{
+margin-top:12px;
+padding:10px 16px;
+border:none;
+border-radius:8px;
+background:#38bdf8;
+font-weight:bold;
+cursor:pointer
+}
+button:hover{background:#0ea5e9}
+.api-box{
+margin-top:40px;
+background:#111827;
+padding:20px;
+border-radius:14px
+}
+pre{
+background:#020617;
+padding:14px;
+margin-top:12px;
+border-radius:10px;
+overflow:auto;
+font-size:13px;
+color:#22c55e
+}
+footer{text-align:center;padding:25px;color:#94a3b8}
+</style>
+</head>
+<body>
+
+<header>ShopKart Developer Store</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Products</a>
+<a href="#">Cart</a>
+<a href="#">Checkout</a>
+<a href="#">API Docs</a>
+</nav>
+
+<div class="container">
+
+<div class="grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600" alt="">
+<h3>Smartphone X</h3>
+<div class="price">₹29,999</div>
+<button>Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="">
+<h3>Running Shoes</h3>
+<div class="price">₹4,999</div>
+<button>Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" alt="">
+<h3>Wireless Headphones</h3>
+<div class="price">₹7,499</div>
+<button>Add to Cart</button>
+</div>
+
+</div>
+
+<div class="api-box">
+<h2>Public Test APIs</h2>
+<p style="margin-top:10px;color:#94a3b8">Used for security scanner testing only.</p>
+
+<button onclick="showEnv()">Show .env Leak</button>
+<button onclick="showApi()">Show API Config</button>
+
+<pre id="output"></pre>
+</div>
+
+</div>
+
+<footer>Fake Ecommerce Website for Security Testing</footer>
+
+<script>
+function showEnv(){
+document.getElementById("output").textContent =
+`# .env
+PORT=5000
+JWT_SECRET=fake_jwt_secret_12345
+OPENAI_API_KEY=sk-test-123456789
+STRIPE_SECRET_KEY=sk_test_fake_98765
+AWS_ACCESS_KEY_ID=AKIAFAKE12345
+AWS_SECRET_ACCESS_KEY=fakeAwsSecret
+DATABASE_URL=postgres://admin:pass123@localhost:5432/store`;
+}
+
+function showApi(){
+document.getElementById("output").textContent =
+`{
+  "payment_gateway":"razorpay",
+  "razorpay_key":"rzp_test_fake123",
+  "twilio_token":"fakeTwilioToken",
+  "sendgrid_key":"SG.fakeToken123",
+  "firebase_api":"AIzaFake123456"
+}`;
+}
+</script>
+
+</body>
+</html>
